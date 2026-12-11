@@ -35,6 +35,14 @@ exceptions behind.
 `make security-check` runs the security review document gate, npm audit
 disposition gate, and `govulncheck`.
 
+The 2026-12-11 audit on a clean install reported 24 high, two moderate, and
+15 low package findings. Updating the existing `undici` override to `7.30.1`
+and the `ws` override to `8.23.0` resolves the new findings in those packages
+and removes their high and moderate findings from dependent packages.
+The resulting audit reports 17 high, zero moderate, zero critical, and
+20 low findings. See [the undici 7.30.1 release](https://github.com/nodejs/undici/releases/tag/v7.30.1)
+and [the ws advisory](https://github.com/advisories/GHSA-37g9-w4hg-h9qr).
+
 The 2026-10-22 Hardhat group update refreshes the transitive `follow-redirects`
 lockfile entry from `1.16.0` to `1.16.1`, within the existing Axios dependency
 range. This fixes GHSA-q3jh-wrc6-jgq8 (array-form headers bypass credential
@@ -122,6 +130,9 @@ with remaining low findings are still recorded below.
 | `@layerzerolabs/lz-evm-oapp-v2` | Direct pinned LayerZero package | Open. Required OFT base contracts; inherits messaging findings. |
 | `@openzeppelin/contracts` | CCIP nested dependency and `@openzeppelin/contracts-v0.7` alias | Open. Legacy copies remain; the project's direct 5.6.1 copy is not flagged. |
 | `@openzeppelin/contracts-upgradeable` | CCIP's `@openzeppelin/contracts-upgradeable-4.7.3` alias | Open. Project contracts do not import upgradeable contracts. |
+| `zod` | [GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5) | Open. Hardhat uses Zod 3 APIs, including `ZodError.errors`. The advisory lists a fix in Zod 4.6.6. Upgrade when the Hardhat toolchain supports the patched major version. |
+| `hardhat`, `@nomicfoundation/hardhat-zod-utils`, `@nomicfoundation/hardhat-keystore`, `@nomicfoundation/hardhat-node-test-runner`, `@nomicfoundation/hardhat-verify` | Direct or indirect Zod dependency | Open. Inherit the Zod finding. |
+| `@nomicfoundation/hardhat-ignition`, `@nomicfoundation/hardhat-ignition-viem`, `@nomicfoundation/hardhat-network-helpers`, `@nomicfoundation/hardhat-toolbox-viem`, `@nomicfoundation/hardhat-viem`, `@nomicfoundation/hardhat-viem-assertions` | Hardhat and plugin dependencies | Open. Inherit the Zod finding. |
 
 ## Remaining Moderate and Low Findings
 
@@ -132,7 +143,7 @@ The ABI migration snapshot had no moderate package-level findings. Its 24 low
 findings were in the Ethers v5 / elliptic dependency graph, Optimism contracts
 and core-utils, LayerZero protocol/v1 packages, hardhat-deploy/zksync-ethers,
 and retained Hardhat Ignition, Ignition-Viem, toolbox, and verify packages.
-The current snapshot has 21 low findings. They are not represented as
+The 2026-12-11 snapshot has 20 low findings. They are not represented as
 high/moderate exceptions. This document grants no mainnet approval for them. The Go worker embeds the generated ABI and has no
 Node.js runtime dependency.
 

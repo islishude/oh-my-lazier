@@ -48,14 +48,16 @@ rg "(?i)(delegatecall|selfdestruct|tx\\.origin|assembly|unchecked|\\.call\\{|wit
   disposition set, an accepted finding changes severity, or a recorded
   disposition no longer matches a high or moderate finding. Resolved or
   low/info-only entries must be removed from `allowedOpenFindings`.
-- Go vulnerability results are toolchain-specific. The 2026-10-13 scan using
-  Go 1.27.2 reports zero reachable vulnerabilities and zero findings in imported
-  packages; three findings remain in required modules that the code does not
-  appear to call. `make security-check` passes. Raising the minimum Go version
-  to 1.27.2 resolves the nine reachable standard-library findings from the
-  Go 1.27.1 scan. CI selects the latest Go 1.27 patch, and the Docker builder
-  uses `golang:1.27.2-alpine`; existing deployed binaries must be rebuilt and
-  redeployed to receive the fixes.
+- Go vulnerability results are toolchain-specific. The 2026-12-11 scan using
+  Go 1.27.5 reports zero reachable vulnerabilities and zero findings in imported
+  packages. Three findings remain in required modules that the code does not
+  appear to call. Upgrading OpenTelemetry from 1.46.0 to 1.47.0 resolves
+  [GO-2026-6974](https://pkg.go.dev/vuln/GO-2026-6974), which the earlier scan
+  reached through Postgres pool cleanup. The minimum Go version remains 1.27.2,
+  which resolved the nine reachable standard-library findings from the Go 1.27.1
+  scan. CI selects the latest Go 1.27 patch, and the Docker builder uses
+  `golang:1.27.2-alpine`. Existing deployed binaries need a rebuild and
+  redeployment to receive the dependency fixes.
 - The remaining npm audit findings are toolchain findings
   described in `docs/security/npm-audit-disposition.md`; they block final
   mainnet approval until upgraded or formally accepted.
@@ -148,6 +150,11 @@ Evidence:
   `1.16.0` to `1.16.1` within its existing dependency range to resolve the
   cross-origin credential stripping advisories GHSA-q3jh-wrc6-jgq8 and
   GHSA-8r9p-f939-6h3c. No audit exception is added.
+- The 2026-12-11 `undici` and `ws` updates leave 17 high, zero moderate,
+  and zero critical package findings. The five LayerZero-related findings and
+  twelve Zod/Hardhat-related findings remain open. The affected packages and
+  remediation requirements are recorded in the
+  [audit disposition](npm-audit-disposition.md#remaining-high-findings).
 - `npm run check:npm-audit-disposition` tracks the current accepted disposition
   set and fails on new high or moderate findings.
 
