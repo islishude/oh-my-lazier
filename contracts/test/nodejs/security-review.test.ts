@@ -14,13 +14,25 @@ function disposedAuditReport(): AuditReport {
       "@chainlink/contracts-ccip",
       "@layerzerolabs/lz-evm-messagelib-v2",
       "@layerzerolabs/lz-evm-oapp-v2",
+      "@nomicfoundation/hardhat-ignition",
+      "@nomicfoundation/hardhat-ignition-viem",
+      "@nomicfoundation/hardhat-keystore",
+      "@nomicfoundation/hardhat-network-helpers",
+      "@nomicfoundation/hardhat-node-test-runner",
+      "@nomicfoundation/hardhat-toolbox-viem",
+      "@nomicfoundation/hardhat-verify",
+      "@nomicfoundation/hardhat-viem",
+      "@nomicfoundation/hardhat-viem-assertions",
+      "@nomicfoundation/hardhat-zod-utils",
       "@openzeppelin/contracts",
       "@openzeppelin/contracts-upgradeable",
+      "hardhat",
+      "zod",
     ].map((name) => [name, { name, severity: "high" as const }])
   );
   return {
     vulnerabilities,
-    metadata: { vulnerabilities: { critical: 0, high: 5, moderate: 0, total: 5 } },
+    metadata: { vulnerabilities: { critical: 0, high: 17, moderate: 0, total: 17 } },
   };
 }
 
@@ -36,7 +48,7 @@ const auditCases: Array<{
       report.vulnerabilities!.other = { name: "other", severity: "low" };
     },
   },
-  ...["@chainlink/contracts-ccip", "@openzeppelin/contracts"].map((name) => ({
+  ...["@chainlink/contracts-ccip", "@openzeppelin/contracts", "zod"].map((name) => ({
     name: `rejects resolved disposition for ${name}`,
     change: (report: AuditReport) => {
       delete report.vulnerabilities![name];
@@ -68,6 +80,7 @@ const auditCases: Array<{
   ...(["high", "moderate"] as const).flatMap((severity) =>
     [
       "undici",
+      "ws",
       "@actions/http-client",
       "braces",
       "chokidar",
