@@ -66,7 +66,7 @@
     "@openzeppelin/contracts": "5.6.1",
     "@types/node": "26.6.12",
     "hardhat": "3.25.0",
-    "typescript": "6.0.3",
+    "typescript": "7.1.2",
     "viem": "2.58.13"
   },
   "overrides": {
